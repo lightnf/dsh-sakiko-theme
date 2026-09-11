@@ -1,0 +1,16 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Nothing here is built from npm, but a stray install should never be committed
+node_modules/
+pnpm-lock.yaml
+package-lock.json
+
+# Local experiments
+*.local
+tmp/
+*.log

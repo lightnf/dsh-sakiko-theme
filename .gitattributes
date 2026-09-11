@@ -1,0 +1,15 @@
+# Store text as LF and check it out as LF everywhere.
+#
+# `client.js` and `src/assets.generated.js` are generated build artifacts that are
+# committed on purpose (the harness reads `client.js` straight off disk). Letting
+# Git rewrite their line endings on checkout would make every build look dirty
+# and every diff enormous, so they are pinned.
+* text=auto eol=lf
+
+# Artwork
+*.webp binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.avif binary

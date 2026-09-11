@@ -19,3 +19,20 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+## Scope
+
+The MIT grant above covers **the code in this repository**: `index.js`,
+`client.js` and everything under `src/` and `tools/`, plus `poems.json` and this
+documentation.
+
+It does **not** cover the character artwork. The images embedded in
+`src/assets.generated.js` and any file you place in `gallery/` are third-party
+material — see "Credits and artwork" in the README. They are included for
+personal, non-commercial use alongside a fan-made interface theme, and all
+rights remain with their respective owners.
+
+If you are a rights holder and want an image removed, open an issue and it will
+be taken out.

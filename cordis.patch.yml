@@ -1,0 +1,17 @@
+# The dsh-theme-sakiko bundle layer.
+#
+# ONE host-plane row: the row exists so the client-modules node half can scan
+# this package's `dsh.client` declaration and compose the browser bundle into
+# the boot graph. The host half itself contributes nothing. The bundle is served
+# only at the combo URL the graph advertises
+# (`/plugins/??dsh-theme-sakiko/client.js&rev=<rev>`); the plain per-file path
+# under /plugins is a 404 by design, and no other file in this package is
+# reachable over HTTP at all — which is why the artwork travels inline in
+# client.js as data URIs.
+#
+# Do NOT add a second `insert` for `id: theme-sakiko` to the profile's
+# cordis.patch.yml: a top-level `insert` appends and is not deduplicated by id,
+# so the row would mount twice. Configure it with an id-targeted patch instead.
+- insert:
+    - id: theme-sakiko
+      name: dsh-theme-sakiko

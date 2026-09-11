@@ -1,0 +1,62 @@
+{
+  "name": "dsh-theme-sakiko",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Togawa Sakiko (丰川祥子) theme for the DSH web client: the sakiko-chat template's moon-white room, as one token layer plus an additive decoration overlay.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "theme",
+    "sakiko",
+    "togawa-sakiko",
+    "bang-dream",
+    "web"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lightnf/dsh-sakiko-theme.git"
+  },
+  "homepage": "https://github.com/lightnf/dsh-sakiko-theme#readme",
+  "bugs": {
+    "url": "https://github.com/lightnf/dsh-sakiko-theme/issues"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "src",
+    "assets",
+    "tools",
+    "selftest.mjs",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "poems.json",
+    "gallery",
+    "docs"
+  ],
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:assets": "node tools/build-assets.mjs",
+    "lint": "node tools/lint-template.mjs",
+    "test": "node selftest.mjs",
+    "check": "node tools/lint-template.mjs && node tools/build.mjs && node selftest.mjs"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "immediately": true
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

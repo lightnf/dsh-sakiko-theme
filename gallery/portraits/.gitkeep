@@ -1,0 +1,3 @@
+# Keep the (empty) portraits folder in the repository, so a fresh clone has the
+# place `gallery/README.md` tells you to drop images into. Any image file here
+# replaces the built-in portraits.
