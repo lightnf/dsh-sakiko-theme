@@ -46,6 +46,19 @@ bundle.
   the portrait level, the corner decoration and the chibi.
 - `LICENSE`, `CHANGELOG.md`, `.gitignore`, and this documentation set.
 
+### Licence corrected
+
+An earlier draft of this release split the licence: MIT for the code, and a
+"third-party material, non-commercial use only, rights remain with their owners"
+note for the artwork. **That was wrong** — it assumed the images were official
+character art without anyone checking. They are AI-generated. The whole
+repository is MIT now, with two factual notes that do not narrow it: the artwork
+came out of an AI image model, and Togawa Sakiko belongs to the rights holders of
+*BanG Dream! It's MyGO!!!!! / Ave Mujica* (this is an unofficial fan theme).
+
+If you took the earlier revision and treated the artwork as restricted: you did
+not have to.
+
 ### Removed
 
 - **A settings "refresh" button.** It promised "点这里立即生效，不用刷新" while

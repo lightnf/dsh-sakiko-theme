@@ -525,24 +525,29 @@ filesystem lookup. Read the real URL out of `window.__DSH_BOOT__` in the page.
 
 ## Provenance, licence and credits
 
-Artwork and design come from the `sakiko-chat` template: `chibi-sakiko`,
-`avatar-sakiko`, `bow-blue`, `deco-notes`, `deco-poem`, `deco-roses`,
-`deco-topright`, and `side-sakiko-1/2/3`, plus the particle physics and bubble
-behaviour ported from its `KINDS` table and `BUBBLE_LINES`. The settings,
-token and slot integration, the host route and the test suite are this package's.
+**The whole repository is MIT** — see [LICENSE](LICENSE). That covers the code
+(`index.js`, `client.js`, everything under `src/` and `tools/`), the ten master
+images in `assets/`, the copies inlined into `src/assets.generated.js`, the poems
+in `poems.json`, and this documentation. Use it, fork it, ship it, sell it — no
+separate permission needed.
 
-**The code is MIT** — see [LICENSE](LICENSE). That covers `index.js`, `client.js`,
-everything under `src/` and `tools/`, `poems.json`, and this documentation.
+Three notes, none of which narrows the grant:
 
-**The artwork is not.** It is third-party character material, embedded in
-`src/assets.generated.js` and replaceable through `gallery/`, included here for
-personal, non-commercial use alongside a fan-made interface theme. All rights
-remain with their respective owners; nothing in this repository grants any right
-to the characters or the images. If you are a rights holder and would like an
-image removed, open an issue and it will be taken out.
+- **The artwork is AI-generated.** The ten images in `assets/` came out of an AI
+  image model and carry the same terms as the code. Some jurisdictions do not
+  recognise copyright in purely machine-generated images; that only ever makes
+  them freer to use, not less.
+- **The poems are original text** written for this theme, and are deliberately
+  not attributed to the character.
+- **Togawa Sakiko is someone else's character.** She belongs to the rights
+  holders of *BanG Dream! It's MyGO!!!!! / Ave Mujica*. This is an unofficial fan
+  theme with no affiliation, and no claim is made to the character.
 
-The poems in `poems.json` are original text written for this theme and are
-covered by the MIT grant. They are deliberately not attributed to the character.
+The layout, the particle physics and the bubble behaviour come from the
+`sakiko-chat` template (`chibi-sakiko`, `avatar-sakiko`, `bow-blue`,
+`deco-notes`, `deco-poem`, `deco-roses`, `deco-topright`, `side-sakiko-1/2/3`,
+and its `KINDS` table and `BUBBLE_LINES`). The settings, token and slot
+integration, the host route and the test suite are this package's.
 
 ## Changes
 

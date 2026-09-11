@@ -376,9 +376,18 @@ node selftest.mjs
 
 ## 出处与许可
 
-设计与素材来自 `sakiko-chat` 模板：`chibi-sakiko`、`avatar-sakiko`、`bow-blue`、`deco-notes`、`deco-poem`、`deco-roses`、`deco-topright`、`side-sakiko-1/2/3`，粒子物理与气泡行为也移植自它的 `KINDS` 表和 `BUBBLE_LINES`。
+**整个仓库都以 MIT 发布**，见 [`LICENSE`](LICENSE)：代码、`assets/` 里的十张母版、
+内联进 `src/assets.generated.js` 的那些图、`poems.json`、以及这些文档。
+拿去用、拿去 fork、拿去发布、拿去卖，都不需要另外申请。
 
-- **代码以 MIT 许可发布**，见 [`LICENSE`](LICENSE)。
-- **插画是第三方素材**，仅供个人非商业使用，权利归各自所有者。若要再分发或商用，请自行确认素材来源的授权。
+- **插画是 AI 图像模型生成的**，与代码同等条件发布。
+  有些法域不承认纯机器生成图像的版权——那只会让它更自由，不会更受限。
+- **诗句是为这个主题原创的文本**，同样在 MIT 范围内；刻意没有署名给角色。
+- **丰川祥子这个角色属于 *BanG Dream! It's MyGO!!!!! / Ave Mujica* 的权利方。**
+  本项目是非官方的同人主题，与权利方没有关联，也不对角色主张任何权利。
+
+布局、粒子物理与气泡行为移植自 `sakiko-chat` 模板（`chibi-sakiko`、`avatar-sakiko`、
+`bow-blue`、`deco-notes`、`deco-poem`、`deco-roses`、`deco-topright`、
+`side-sakiko-1/2/3`，以及它的 `KINDS` 表和 `BUBBLE_LINES`）。
 
 更新记录见 [`CHANGELOG.md`](CHANGELOG.md)。

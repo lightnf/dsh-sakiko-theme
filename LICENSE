@@ -24,15 +24,20 @@ SOFTWARE.
 
 ## Scope
 
-The MIT grant above covers **the code in this repository**: `index.js`,
-`client.js` and everything under `src/` and `tools/`, plus `poems.json` and this
-documentation.
+The MIT grant above covers **everything in this repository**: `index.js`,
+`client.js` and everything under `src/` and `tools/`, the master artwork in
+`assets/`, the images inlined into `src/assets.generated.js`, `poems.json`, and
+this documentation. Use it, fork it, ship it, sell it — no separate permission
+needed.
 
-It does **not** cover the character artwork. The images embedded in
-`src/assets.generated.js` and any file you place in `gallery/` are third-party
-material — see "Credits and artwork" in the README. They are included for
-personal, non-commercial use alongside a fan-made interface theme, and all
-rights remain with their respective owners.
+Two honest notes, neither of which narrows the grant:
 
-If you are a rights holder and want an image removed, open an issue and it will
-be taken out.
+- **The artwork is AI-generated.** The ten images in `assets/` came out of an AI
+  image model, and are released on the same terms as the code, to the extent that
+  copyright subsists in them. Some jurisdictions do not recognise copyright in
+  purely machine-generated images; that only ever makes them freer to use, not
+  less.
+- **Togawa Sakiko is someone else's character.** She belongs to the rights
+  holders of *BanG Dream! It's MyGO!!!!! / Ave Mujica*. This is an unofficial fan
+  theme with no affiliation, and no claim is made to the character.
+
