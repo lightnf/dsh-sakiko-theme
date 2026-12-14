@@ -23,7 +23,7 @@ whole design, and it is why the artwork is not in `shell.overlay`.
 
 ## Quick start
 
-Needs a working DSH with the **web** profile. Built against DSH `0.1.5-rc.1`;
+Needs a working DSH with the **web** profile. Built against DSH `0.3.0-rc.2`;
 nothing here is version-locked, but that is what it was tested on.
 
 ```bash
@@ -108,6 +108,15 @@ background. `tagSurfaces()` hands those few surfaces over: a qualifying box
 The backdrop then repaints the same two tints underneath the artwork, so the
 app looks identical — with the art showing through it. Tool cards, the composer,
 menus and dialogs keep their own surfaces and are unaffected.
+
+Since DSH 0.3, `ConversationRoot` also paints a `--dsw-alias-bg-base` fill on
+itself. It sits behind the `main` and `main.conversation` slot seats — both
+`display: contents` wrappers — at DOM depth 5, which is out of reach of the
+four-level, 250-node walk; the chat column then became an opaque block while
+plugin pages still let the backdrop through. `tagSurfaces()` therefore also
+looks up the conversation root directly by its `data-phase` hook and runs it
+through the same tests. The composer editor is the only other `data-phase`
+element; it is too short and its background is transparent, so it is untouched.
 
 ### Four things that only the running client teaches you
 
@@ -231,6 +240,24 @@ being on the bottom layer:
   mirrors the template, where both lines are ordinary flow and only the portrait
   is positioned.
 
+### The chibi animates on demand
+
+The chibi's bob, the image's `sak-breathe` / `sak-sway` and the heart pulse used
+to loop forever, with `filter: drop-shadow` on `.sak-chibi-jelly`. On the test
+machine this 150px decoration kept the renderer's compositor and the GPU busy
+on every frame: idle CPU for the app went from roughly 6 % to the low teens, and
+disabling only the chibi brought it back near the baseline. Two effects stacked:
+several nested `transform` animations re-composited each frame, and the
+drop-shadow filter sat on an ancestor of the moving subtree, forcing a re-raster
+every frame. Separately, `.sak-chibi-img`'s `sak-breathe` and `sak-sway` both
+wrote `transform`; the later sway overrode breathe completely, so the breathe
+animation was computed and discarded every frame.
+
+Now there is no filter and the three ambient animations only start on
+`:hover` / `:focus-visible`; at rest she does not move. The click squash and
+bubble are unchanged. The selftest checks that no resting chibi rule carries
+`animation:` and that the filter is gone.
+
 ### The poem library
 
 The sidebar's verse is picked at random on every page load from **`poems.json`**
@@ -343,10 +370,11 @@ Force-based, ported from the template's third iteration:
 `a = gravity + wind·windK + turbulence − v·drag`. Wind is a **strength** field,
 so a mote's fall speed is never hijacked by the pointer — the failure mode that
 made the template's first two attempts feel sticky. Two fields stay separate:
-`cursorWind` acts only within 110 px of the pointer, and `windField` is a heavily
+`cursorWind` acts only within 111 px of the pointer, and `windField` is a heavily
 damped, hard-capped (≤ 70 px/s) global residue that supplies the afterglow
 without letting distant motes react uniformly. It is a `<canvas>` rather than 30
-DOM nodes, capped at 1.25 device-pixel ratio, paused while the tab is hidden, and
+DOM nodes, capped at a 1x backing store and 30 fps; switching the particle
+preference off cancels the whole rAF loop, a hidden tab stops it too, and it is
 skipped entirely under `prefers-reduced-motion`.
 
 ## Install on another machine
@@ -395,7 +423,7 @@ profile bundle.
 | `tools/build-assets.mjs` | `assets/` → `src/assets.generated.js` (trim, downscale, encode) |
 | `tools/build.mjs` | `src/*` + `poems.json` → `client.js`, with a parse check, a module-table check and a poem-library check |
 | `tools/lint-template.mjs` | Catches a stray backtick inside the stylesheet template |
-| `selftest.mjs` | Pre-flight: loads the bundle, runs it against a fake shell, mounts the host half and drives its route, renders every component (106 checks) |
+| `selftest.mjs` | Pre-flight: loads the bundle, runs it against a fake shell, mounts the host half and drives its route, renders every component (111 checks) |
 | `docs/` | The three images in this README; nothing the plugin loads |
 | `backup/` | The v0.1.0 palette-only `client.js`, kept for a one-command rollback |
 
@@ -552,4 +580,3 @@ integration, the host route and the test suite are this package's.
 ## Changes
 
 See [CHANGELOG.md](CHANGELOG.md).
-

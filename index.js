@@ -234,6 +234,11 @@ export function apply(ctx) {
       'theme-sakiko: gallery and library route',
     )
   }
-  if (ctx.get('webServer') === undefined) ctx.inject(['webServer'], register)
-  else register(ctx)
+  // Always register through `inject`, never by calling `register(ctx)` directly:
+  // `ctx.get()` is lenient (it reports a service that is merely inactive), while
+  // reading `ctx.webServer` is checked and throws unless this fiber declares the
+  // inject. The direct call therefore only worked while the Web carrier was still
+  // inactive — at boot in some orders, and never when the plugin is mounted into
+  // an already-running Host. The inject form is correct in both cases.
+  ctx.inject(['webServer'], register)
 }

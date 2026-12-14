@@ -125,14 +125,21 @@ const hostModule = await import(pathToFileURL(join(PKG_ROOT, 'index.js')).href)
 const hostRows = []
 /** Route the host half registered, if any. */
 let hostRoute
+const hostWebCtx = {
+  effect: (callback) => callback(),
+  webServer: { register: (route) => { hostRoute = route } },
+}
 hostModule.apply({
   on: (name, listener) => {
     if (name === 'webserver/index-inject') listener(hostRows)
   },
   get: (name) => (name === 'webServer' ? {} : undefined),
-  inject: () => {},
+  /* The host half always registers through `inject` now (see index.js): the
+     service exists only after the Web carrier is active. */
+  inject: (services, callback) => {
+    if (services.includes('webServer')) callback(hostWebCtx)
+  },
   effect: (callback) => callback(),
-  webServer: { register: (route) => { hostRoute = route } },
 })
 
 check('the host half injects the poem library as a global row',
@@ -278,7 +285,8 @@ function fakeElement(tag, options = {}) {
   el.getBoundingClientRect = () => el.rect
   el.getElementsByClassName = (name) => walkEl(el).filter((node) => node.classList.contains(name))
   el.querySelector = () => null
-  el.querySelectorAll = () => []
+  el.querySelectorAll = (selector) => walkEl(el)
+    .filter((node) => node !== el && matchesSelector(node, selector))
   if (String(tag).toLowerCase() === 'canvas') {
     el.getContext = () => ({
       setTransform() {}, clearRect() {}, save() {}, restore() {}, translate() {}, rotate() {},
@@ -322,12 +330,32 @@ const rightPanel = fakeElement('div', { background: BASE_FILL, position: 'absolu
 const overlayLayer = fakeElement('div', { background: 'rgba(0, 0, 0, 0)', position: 'absolute', rect: { left: 0, top: 0, width: 1600, height: 900 } })
 overlayLayer.setAttribute('data-shell-overlay', 'true')
 
-centerCol.appendChild(conversation)
 conversation.appendChild(toolCard)
 conversation.appendChild(rightPanel)
 sidebarCol.appendChild(sidebarRoot)
 for (const child of [sidebarCol, centerCol, overlayLayer]) frame.appendChild(child)
 root.appendChild(frame)
+
+/* DSH 0.3 puts the `main` and `main.conversation` slot seats between the
+   centre column and the conversation root. Both are `display: contents`
+   anchors, so they add no box but push the root to DOM depth 5 — beyond the
+   fixed-depth walk the surface takeover used to do. The root still carries
+   its own `data-phase` hook, which is what the fix looks up. */
+const mainPanel = fakeElement('div', { rect: { left: 264, top: 0, width: 1336, height: 900 } })
+const mainSlot = fakeElement('div', { rect: { left: 264, top: 0, width: 1336, height: 900 } })
+const conversationSlot = fakeElement('div', { rect: { left: 264, top: 0, width: 1336, height: 900 } })
+mainSlot.setAttribute('data-slot', 'main')
+conversationSlot.setAttribute('data-slot', 'main.conversation')
+mainPanel.appendChild(mainSlot)
+mainSlot.appendChild(conversationSlot)
+conversationSlot.appendChild(conversation)
+centerCol.appendChild(mainPanel)
+conversation.setAttribute('data-phase', 'active')
+/* The composer editor also carries data-phase; it paints the same token but
+   is small and must not be swept up by the direct lookup. */
+const composerEditor = fakeElement('div', { background: BASE_FILL, rect: { left: 500, top: 700, width: 700, height: 100 } })
+composerEditor.setAttribute('data-phase', 'plain')
+conversation.appendChild(composerEditor)
 
 /** Attach the app, as React does once the shell mounts. */
 function renderApp() {
@@ -761,6 +789,9 @@ check('the plugin started following the app once it appeared',
 check('the app frame is taken over', isCleared(frame))
 check('the sidebar column is taken over', isCleared(sidebarCol))
 check('the conversation column is taken over', isCleared(conversation))
+check('the deep conversation root behind the slot seats is taken over by its data-phase hook',
+  isCleared(conversation) && conversation.getAttribute('data-phase') === 'active')
+check('the small data-phase composer editor is NOT taken over', isCleared(composerEditor) === false)
 check('a tool card painting the same token is NOT taken over', isCleared(toolCard) === false)
 check('a full-height positioned panel is NOT taken over', isCleared(rightPanel) === false)
 check('a transparent layout box is NOT taken over', isCleared(centerCol) === false)
@@ -889,6 +920,15 @@ const chibiClasses = walkTree(chibiTree)
 check('the overlay entry renders the chibi', chibiClasses.includes('sak-chibi'), chibiClasses.join(' '))
 check('the chibi opts back into pointer events', /\.sak-chibi\{[^}]*pointer-events:\s*auto/.test(css.replace(/\s+/g, ' ')))
 check('the chibi is keyboard reachable', chibiTree.props?.role === 'button' && chibiTree.props?.tabIndex === 0)
+const chibiCss = css.replace(/\s+/g, ' ')
+check('the chibi rests without animation; idle motion only runs on hover/focus',
+  ['.sak-chibi-bob{', '.sak-chibi-img{', '.sak-chibi-heart{'].every((selector) => {
+    const at = chibiCss.indexOf(selector)
+    return at !== -1 && !chibiCss.slice(at, chibiCss.indexOf('}', at)).includes('animation:')
+  })
+  && /\.sak-chibi:hover \.sak-chibi-bob, \.sak-chibi:focus-visible \.sak-chibi-bob\{[^}]*animation:sak-bob/.test(chibiCss),
+  'an idle chibi animation still runs at rest')
+check('the chibi drop-shadow filter is gone', chibiCss.includes('filter:drop-shadow(0 6px 12px') === false)
 
 // ── 8. validate the palette ────────────────────────────────────────────────
 const tokenSource = TOKEN_SOURCES.find((candidate) => existsSync(candidate))
@@ -938,6 +978,11 @@ check('the stylesheet touches no shipped selector',
     .every((selector) => selector.split(',').every((part) => part.trim().startsWith('.sak-') || part.trim() === 'from' || part.trim() === 'to')),
   'a non-.sak- selector is present')
 check('reduced motion is honoured', css.includes('prefers-reduced-motion') && themeSource.includes('prefers-reduced-motion'))
+check('the particle loop is preference-gated, at 30fps and 1x backing DPR',
+  themeSource.includes('particles.setEnabled(value.particles)')
+  && /const CANVAS_DPR = 1\b/.test(themeSource)
+  && /const PARTICLE_FPS = 30\b/.test(themeSource),
+  'the particle loop can still run when hidden or draw at full rate')
 
 // ── 10. teardown puts everything back ──────────────────────────────────────
 for (const dispose of slotDisposers) dispose()

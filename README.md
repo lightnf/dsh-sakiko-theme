@@ -21,7 +21,7 @@
 | **空白页标志** | `conversation.hero.brand.mark` | 空白会话页上，用蓝色蝴蝶结取代默认的落鱼 |
 | **设置** | `settings.section` | 一页「祥子主题」，五个开关 |
 
-> 开发时使用的 DSH 版本为 **0.1.5-rc.1**，插件自身版本 **0.3.0**。
+> 开发时使用的 DSH 版本为 **0.3.0-rc.2**，插件自身版本 **0.3.2**。
 
 ## 截图
 
@@ -169,7 +169,7 @@ dsh plugin --profile web remove dsh-theme-sakiko
 | `tools/build-assets.mjs` | `assets/` → `src/assets.generated.js`（裁边、降采样、编码） |
 | `tools/build.mjs` | `src/*` → `client.js`，带语法检查、模块表检查和诗库检查 |
 | `tools/lint-template.mjs` | 抓出样式表模板里混进的反引号 |
-| `selftest.mjs` | 自检：加载 bundle、在假 shell 上运行、真实挂载宿主半并驱动它的路由、渲染每个组件（共 106 项检查） |
+| `selftest.mjs` | 自检：加载 bundle、在假 shell 上运行、真实挂载宿主半并驱动它的路由、渲染每个组件（共 111 项检查） |
 | `cordis.patch.yml` | 本包自带的那一行宿主侧挂载 |
 | `backup/` | v0.1.0 的纯配色版 `client.js`，留作一条命令就能回滚的后路 |
 | `docs/`、`gallery/`、`LICENSE`、`CHANGELOG.md` | 截图、自定义素材目录、许可证、更新记录 |
@@ -209,6 +209,8 @@ dsh plugin --profile web remove dsh-theme-sakiko
 - `position` 是 `static` 或 `relative`，所以对话框、抽屉和菜单即使铺满画面也绝不会被碰。
 
 背板随即在插画下面重画同样的两种底色，于是应用看起来一模一样 —— 只是中间透出了插画。工具卡片、输入框、菜单和对话框保留各自的不透明表面，不受影响。
+
+DSH 0.3 起，`ConversationRoot` 还给自己画上一层 `--dsw-alias-bg-base`。它被 `main` 与 `main.conversation` 两个 `display: contents` 的 slot 座位包着，DOM 深度到 5 —— 那趟只扫到 4 层、最多 250 个节点的遍历够不着它，于是聊天列是一块不透明的纯色，插件页却仍能透出背板。`tagSurfaces()` 因此还会按 `data-phase` 钩子直接找到这个对话根节点，再交给同一套判据；编辑器是另一个 `data-phase` 元素，但它不够高、背景也是透明，所以不会被误伤。
 
 #### 四件只有在真实运行的客户端里才会学到的事
 
@@ -275,6 +277,12 @@ dsh plugin --profile web remove dsh-theme-sakiko
 - **她一直伸到页面底部**（`.sak-side { bottom: 0 }`），和模板一样。设置行本身没有背景可以让开 —— `dsh-client-ui-settings-general` 已经给了触发器 `background: 0 0` —— 于是主题改为把她脚边**化掉**：一个 `.sak-foot-fade` 渐变画在她身上，让这一行保有一块安静的地面。
 - **诗句和签名是同一个题注块，整体在她盒子之上。** 它们原本是两行各自绝对定位的文字，其中一行落在**她的盒子内部**，被画在上面的头部渐隐冲淡了。作为一个位于盒子之外的块，图像和那道渐变都碰不到它 —— 这也和模板一致：模板里两行都是普通文档流，只有立绘是定位的。
 
+### 小祥的动画是按需的
+
+一开始，小祥的 bob、图片上的 `sak-breathe` / `sak-sway` 和爱心 pulse 都在无限循环，`.sak-chibi-jelly` 还挂着 `filter: drop-shadow`。这 150px 的装饰让 renderer 的合成线程和 GPU 每一帧都在忙 —— 在测试机上，主题把整包空闲 CPU 从 6% 左右抬到十几，而关掉小祥就回到基线附近。原因有两层：几个嵌套的 `transform` 动画每帧都要重新合成；`drop-shadow` 又挂在会动的子树祖先上，每帧都得重新栅格化。顺带发现 `.sak-chibi-img` 的 `sak-breathe` 和 `sak-sway` 都写 `transform`，后一个把前一个整个盖掉了，却仍然每帧被计算。
+
+现在没有滤镜，三组常驻动画只在 `:hover` / `:focus-visible` 时启动，静止时小祥完全不动；点击的 Q 弹反馈和气泡照旧。自检会断言静止规则里没有 `animation:`，并断言那枚滤镜已经不在。
+
 ### 诗库是怎么送进浏览器的
 
 诗库在每次进页面时从包旁边的 **`poems.json`** 里随机抽一首。因为插件包只提供一个文件，`poems.json` 不可能被直接 fetch。宿主半于是应答 shell 的 `webserver/index-inject` 事件 —— 这个事件在**每一次**索引渲染时都会重新触发 —— 推一行带诗库的 `global`：
@@ -307,11 +315,11 @@ ctx.webServer.register({ kind: 'prefix', path: '/sakiko-theme', handler: serve }
 
 ### 粒子场
 
-受力驱动，从模板的第三代移植：`a = gravity + wind·windK + turbulence − v·drag`。风是一个**强度**场，所以一粒微尘的下落速度永远不会被指针劫持 —— 这正是让模板前两版手感发黏的失败模式。两个场彼此独立：`cursorWind` 只在指针 110px 内起作用，`windField` 是一个被重阻尼、硬封顶（≤ 70 px/s）的全局余韵，负责提供余光感，又不让远处的尘埃齐刷刷地跟着动。它是一块 `<canvas>` 而不是 30 个 DOM 节点，设备像素比封顶 1.25，标签页隐藏时暂停，在 `prefers-reduced-motion` 下整个跳过。
+受力驱动，从模板的第三代移植：`a = gravity + wind·windK + turbulence − v·drag`。风是一个**强度**场，所以一粒微尘的下落速度永远不会被指针劫持 —— 这正是让模板前两版手感发黏的失败模式。两个场彼此独立：`cursorWind` 只在指针 111px 内起作用，`windField` 是一个被重阻尼、硬封顶（≤ 70 px/s）的全局余韵，负责提供余光感，又不让远处的尘埃齐刷刷地跟着动。它是一块 `<canvas>` 而不是 30 个 DOM 节点，背板像素比封顶 1、最多画 30fps；关闭「飘落的音符与花瓣」会取消整个 rAF 循环，标签页隐藏时也会停，在 `prefers-reduced-motion` 下整个跳过。
 
 ## 自检
 
-自检一共 **106 项检查，全绿**。它构造一个**形状与真实界面一致的假 shell** —— 一个 frame，里面装一个侧栏列、一个对话列、一张工具卡片、一个定位面板和 `[data-shell-overlay]` 层，每个都涂上公布的表面 token —— 然后让插件走一遍真实时序：
+自检一共 **111 项检查，全绿**。它构造一个**形状与真实界面一致的假 shell** —— 一个 frame，里面装一个侧栏列、一个对话列、一张工具卡片、一个定位面板和 `[data-shell-overlay]` 层，每个都涂上公布的表面 token —— 然后让插件走一遍真实时序：
 
 - `apply()` 运行时应用**尚未**渲染，和浏览器里一致；测试断言此刻没有做任何测量、也没有接管任何东西；
 - 把应用 frame 起来、冲刷动画帧，断言它开始跟随；
@@ -336,7 +344,7 @@ ctx.webServer.register({ kind: 'prefix', path: '/sakiko-theme', handler: serve }
 ```sh
 node tools/lint-template.mjs   # CSS 注释里一个反引号就能提前结束模板字符串
 node tools/build.mjs           # src/* → client.js，带解析检查和模块表检查
-node selftest.mjs              # 106 项检查
+node selftest.mjs              # 111 项检查
 ```
 
 素材变了才需要跑：

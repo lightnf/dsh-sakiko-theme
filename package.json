@@ -1,6 +1,6 @@
 {
   "name": "dsh-theme-sakiko",
-  "version": "0.3.0",
+  "version": "0.3.2",
   "private": true,
   "description": "Togawa Sakiko (丰川祥子) theme for the DSH web client: the sakiko-chat template's moon-white room, as one token layer plus an additive decoration overlay.",
   "keywords": [
