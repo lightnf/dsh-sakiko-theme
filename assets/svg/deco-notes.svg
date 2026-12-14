@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1536" viewBox="0 0 1024 1536">
+<title>deco-notes — note cluster particle</title>
+<defs>
+<linearGradient id="noteFill1" gradientUnits="userSpaceOnUse" x1="284.8" y1="856" x2="452.8" y2="1040.8">
+  <stop offset="0" stop-color="#b9cff4"/>
+  <stop offset="0.26" stop-color="#86a9e6"/>
+  <stop offset="1" stop-color="#5478c0"/>
+</linearGradient>
+<linearGradient id="noteFill2" gradientUnits="userSpaceOnUse" x1="473.2" y1="646" x2="625.2" y2="813.2">
+  <stop offset="0" stop-color="#b9cff4"/>
+  <stop offset="0.26" stop-color="#86a9e6"/>
+  <stop offset="1" stop-color="#5478c0"/>
+</linearGradient>
+<linearGradient id="beamFill3" gradientUnits="userSpaceOnUse" x1="655" y1="380" x2="827.5" y2="581">
+  <stop offset="0" stop-color="#b9cff4"/>
+  <stop offset="0.3" stop-color="#86a9e6"/>
+  <stop offset="1" stop-color="#5478c0"/>
+</linearGradient>
+
+<linearGradient id="petalBody4" x1="0" y1="0" x2="1" y2="0.35">
+  <stop offset="0" stop-color="#e9aac6"/>
+  <stop offset="0.45" stop-color="#f6d3e3"/>
+  <stop offset="1" stop-color="#fdf0f6"/>
+</linearGradient>
+<linearGradient id="petalCurl5" x1="0" y1="0" x2="0.4" y2="1">
+  <stop offset="0" stop-color="#e9aac6" stop-opacity="0"/>
+  <stop offset="1" stop-color="#e9aac6" stop-opacity="0.26"/>
+</linearGradient>
+<radialGradient id="petalHalo6"><stop offset="0.4" stop-color="#f6d3e3" stop-opacity="0.14"/><stop offset="1" stop-color="#f6d3e3" stop-opacity="0"/></radialGradient>
+
+<linearGradient id="petalBody7" x1="0" y1="0" x2="1" y2="0.35">
+  <stop offset="0" stop-color="#e9aac6"/>
+  <stop offset="0.45" stop-color="#f6d3e3"/>
+  <stop offset="1" stop-color="#fdf0f6"/>
+</linearGradient>
+<linearGradient id="petalCurl8" x1="0" y1="0" x2="0.4" y2="1">
+  <stop offset="0" stop-color="#e9aac6" stop-opacity="0"/>
+  <stop offset="1" stop-color="#e9aac6" stop-opacity="0.26"/>
+</linearGradient>
+<radialGradient id="petalHalo9"><stop offset="0.4" stop-color="#f6d3e3" stop-opacity="0.14"/><stop offset="1" stop-color="#f6d3e3" stop-opacity="0"/></radialGradient>
+
+<linearGradient id="petalBody10" x1="0" y1="0" x2="1" y2="0.35">
+  <stop offset="0" stop-color="#e9aac6"/>
+  <stop offset="0.45" stop-color="#f6d3e3"/>
+  <stop offset="1" stop-color="#fdf0f6"/>
+</linearGradient>
+<linearGradient id="petalCurl11" x1="0" y1="0" x2="0.4" y2="1">
+  <stop offset="0" stop-color="#e9aac6" stop-opacity="0"/>
+  <stop offset="1" stop-color="#e9aac6" stop-opacity="0.26"/>
+</linearGradient>
+<radialGradient id="petalHalo12"><stop offset="0.4" stop-color="#f6d3e3" stop-opacity="0.14"/><stop offset="1" stop-color="#f6d3e3" stop-opacity="0"/></radialGradient>
+</defs>
+
+<!-- eighth notes: two singles climbing, then a beamed pair at the top -->
+<g>
+  <g transform="translate(352 1024) rotate(-12)">
+  <ellipse cx="0" cy="0" rx="57.12" ry="40.32" transform="rotate(-20 0 0)" fill="url(#noteFill1)" stroke="#5478c0" stroke-width="2.69" stroke-opacity="0.55"/>
+  <path d="M 35.28 -26.88 L 35.28 -168 L 50.4 -168 L 50.4 -26.88 Z" fill="url(#noteFill1)" stroke="#5478c0" stroke-width="2.69" stroke-opacity="0.55"/>
+  <path d="M 35.28 -168 C 104.16 -161.28 134.4 -124.32 110.88 -73.92 C 100.8 -120.96 77.28 -146.16 35.28 -144.48 Z" fill="url(#noteFill1)" stroke="#5478c0" stroke-width="2.69" stroke-opacity="0.55"/>
+  <ellipse cx="-21.84" cy="-13.44" rx="18.48" ry="10.08" transform="rotate(-20 -21.84 -13.44)" fill="#ffffff" opacity="0.55"/>
+  <path d="M 40.32 -156.24 C 80.64 -151.2 104.16 -127.68 100.8 -97.44" fill="none" stroke="#ffffff" stroke-width="7.56" stroke-linecap="round" opacity="0.45"/>
+</g>
+  <g transform="translate(534 798) rotate(-6)">
+  <ellipse cx="0" cy="0" rx="51.68" ry="36.48" transform="rotate(-20 0 0)" fill="url(#noteFill2)" stroke="#5478c0" stroke-width="2.43" stroke-opacity="0.55"/>
+  <path d="M 31.92 -24.32 L 31.92 -152 L 45.6 -152 L 45.6 -24.32 Z" fill="url(#noteFill2)" stroke="#5478c0" stroke-width="2.43" stroke-opacity="0.55"/>
+  <path d="M 31.92 -152 C 94.24 -145.92 121.6 -112.48 100.32 -66.88 C 91.2 -109.44 69.92 -132.24 31.92 -130.72 Z" fill="url(#noteFill2)" stroke="#5478c0" stroke-width="2.43" stroke-opacity="0.55"/>
+  <ellipse cx="-19.76" cy="-12.16" rx="16.72" ry="9.12" transform="rotate(-20 -19.76 -12.16)" fill="#ffffff" opacity="0.55"/>
+  <path d="M 36.48 -141.36 C 72.96 -136.8 94.24 -115.52 91.2 -88.16" fill="none" stroke="#ffffff" stroke-width="6.84" stroke-linecap="round" opacity="0.45"/>
+</g>
+  <g transform="translate(700 566) rotate(-8)">
+  <path d="M 17.25 -12 L 17.25 -150 L 33.75 -150 L 33.75 -12 Z" fill="url(#beamFill3)" stroke="#5478c0" stroke-width="2.4" stroke-opacity="0.55"/>
+  <path d="M 92.25 -48 L 92.25 -186 L 108.75 -186 L 108.75 -48 Z" fill="url(#beamFill3)" stroke="#5478c0" stroke-width="2.4" stroke-opacity="0.55"/>
+  <path d="M 17.25 -150 C 55.5 -157.5 70.5 -190.5 108.75 -186 L 108.75 -157.5 C 70.5 -153 55.5 -114 17.25 -121.5 Z" fill="url(#beamFill3)" stroke="#5478c0" stroke-width="2.4" stroke-opacity="0.55"/>
+  <ellipse cx="0" cy="0" rx="45" ry="31.5" transform="rotate(-24 0 0)" fill="url(#beamFill3)" stroke="#5478c0" stroke-width="2.4" stroke-opacity="0.55"/>
+  <ellipse cx="75" cy="-36" rx="45" ry="31.5" transform="rotate(-24 75 -36)" fill="url(#beamFill3)" stroke="#5478c0" stroke-width="2.4" stroke-opacity="0.55"/>
+  <ellipse cx="-15.3" cy="-13.23" rx="15.3" ry="9.45" transform="rotate(-24 -15.3 -13.23)" fill="#ffffff" opacity="0.6"/>
+  <ellipse cx="59.7" cy="-49.23" rx="15.3" ry="9.45" transform="rotate(-24 59.7 -49.23)" fill="#ffffff" opacity="0.6"/>
+  <path d="M 30 -142.02 C 64.5 -147 61.5 -180.87 96 -179.73" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round" opacity="0.55"/>
+</g>
+</g>
+
+<!-- drifting petals -->
+<g>
+  <g transform="translate(404 878) rotate(-22)">
+  <ellipse cx="59.4" cy="-4.2" rx="95.04" ry="65.52" fill="url(#petalHalo6)"/>
+  <path d="M 0 0 C 21.12 -45.36 79.2 -43.68 132 -8.4 C 130.68 11.76 68.64 45.36 0 0 Z" fill="url(#petalBody4)"/>
+  <path d="M 7.92 1.68 C 44.88 35.28 97.68 33.6 128.04 5.04 C 102.96 25.2 47.52 25.2 7.92 1.68 Z" fill="url(#petalCurl5)"/>
+  <path d="M 13.2 -4.2 C 50.16 -16.8 87.12 -18.48 116.16 -9.24" fill="none" stroke="#d78cb2" stroke-width="3.19" stroke-linecap="round" opacity="0.24"/>
+  <path d="M 9.24 -3.36C 44.88 -33.6 89.76 -35.28 121.44 -16.8" fill="none" stroke="#ffffff" stroke-width="5.04" stroke-linecap="round" opacity="0.3"/>
+</g>
+  <g transform="translate(788 682) rotate(26)">
+  <ellipse cx="54" cy="-3.8" rx="86.4" ry="59.28" fill="url(#petalHalo9)"/>
+  <path d="M 0 0 C 19.2 -41.04 72 -39.52 120 -7.6 C 118.8 10.64 62.4 41.04 0 0 Z" fill="url(#petalBody7)"/>
+  <path d="M 7.2 1.52 C 40.8 31.92 88.8 30.4 116.4 4.56 C 93.6 22.8 43.2 22.8 7.2 1.52 Z" fill="url(#petalCurl8)"/>
+  <path d="M 12 -3.8 C 45.6 -15.2 79.2 -16.72 105.6 -8.36" fill="none" stroke="#d78cb2" stroke-width="2.89" stroke-linecap="round" opacity="0.24"/>
+  <path d="M 8.4 -3.04C 40.8 -30.4 81.6 -31.92 110.4 -15.2" fill="none" stroke="#ffffff" stroke-width="4.56" stroke-linecap="round" opacity="0.3"/>
+</g>
+  <g transform="translate(858 330) rotate(-14)">
+  <ellipse cx="50.4" cy="-3.5" rx="80.64" ry="54.6" fill="url(#petalHalo12)"/>
+  <path d="M 0 0 C 17.92 -37.8 67.2 -36.4 112 -7 C 110.88 9.8 58.24 37.8 0 0 Z" fill="url(#petalBody10)"/>
+  <path d="M 6.72 1.4 C 38.08 29.4 82.88 28 108.64 4.2 C 87.36 21 40.32 21 6.72 1.4 Z" fill="url(#petalCurl11)"/>
+  <path d="M 11.2 -3.5 C 42.56 -14 73.92 -15.4 98.56 -7.7" fill="none" stroke="#d78cb2" stroke-width="2.66" stroke-linecap="round" opacity="0.24"/>
+  <path d="M 7.84 -2.8C 38.08 -28 76.16 -29.4 103.04 -14" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" opacity="0.3"/>
+</g>
+</g>
+
+<!-- sparkles and motes -->
+<g>
+  <path d="M 0 -40 C 4 -12.8 12.8 -4 40 0 C 12.8 4 4 12.8 0 40 C -4 12.8 -12.8 4 -40 0 C -12.8 -4 -4 -12.8 0 -40 Z" transform="translate(474 956) rotate(0)" fill="#cfe0fa" opacity="0.95"/>
+  <path d="M 0 -34 C 3.4 -10.88 10.88 -3.4 34 0 C 10.88 3.4 3.4 10.88 0 34 C -3.4 10.88 -10.88 3.4 -34 0 C -10.88 -3.4 -3.4 -10.88 0 -34 Z" transform="translate(686 740) rotate(0)" fill="#cfe0fa" opacity="0.95"/>
+  <path d="M 0 -32 C 3.2 -10.24 10.24 -3.2 32 0 C 10.24 3.2 3.2 10.24 0 32 C -3.2 10.24 -10.24 3.2 -32 0 C -10.24 -3.2 -3.2 -10.24 0 -32 Z" transform="translate(856 452) rotate(0)" fill="#cfe0fa" opacity="0.95"/>
+  <circle cx="386" cy="1096" r="11" fill="#c6d9f7" opacity="0.9"/>
+  <circle cx="626" cy="872" r="9" fill="#c6d9f7" opacity="0.9"/>
+  <circle cx="890" cy="596" r="10" fill="#c6d9f7" opacity="0.9"/>
+  <circle cx="304" cy="918" r="8" fill="#c6d9f7" opacity="0.9"/>
+</g>
+</svg>
